@@ -139,7 +139,11 @@
 
   // ---------- tour ----------
   const DIV_SEATS = {Dhaka:70, Chattogram:58, Rajshahi:39, Khulna:36, Rangpur:33, Mymensingh:24, Barishal:21, Sylhet:19};
+  const EC_PT = [90.3665136, 23.7821866];   // Nirbachan Bhaban, Agargaon, Dhaka
   const STOPS = [
+    { key:'ec', sec:'Headquarters', accent:'#006A4E', tag:'Agargaon, Dhaka', bn:'নির্বাচন ভবন, আগারগাঁও', en:'Bangladesh Election Commission',
+      desc:'Nirbachan Bhaban in Agargaon, Dhaka. From here the Commission plans and runs elections for all 300 constituencies. Zooming out to the whole country.',
+      point:EC_PT },
     { key:'bd', sec:'Country overview', accent:'#006A4E', tag:'Bangladesh', bn:'বাংলাদেশ: এক নজরে', en:'Bangladesh at a glance',
       desc:'42,761 polling stations for the 2026 election: 8,780 classed highly risky, 16,548 risky and 17,433 general. Next, each division, then the areas that need special logistics.',
       stats:[{v:12.83,d:2,s:' cr',l:'Voters'},{v:42761,l:'Polling stations'},{v:300,l:'Constituencies'},{v:64,l:'Districts'}] },
@@ -229,7 +233,10 @@
   let outlineLen = 0;
   outlineGeom.coordinates.forEach(l=>{ for(let i=1;i<l.length;i++){ const a=proj(...l[i-1]), b=proj(...l[i]); outlineLen+=Math.hypot(b[0]-a[0],b[1]-a[1]); } });
   const BD_BOX = bboxOf(distFC.map(f=>f.geometry));
-  STOPS.forEach(s => { s.box = s.districts ? bboxOf(s.districts.map(n=>byName[n].geom)) : BD_BOX; });
+  STOPS.forEach(s => {
+    if (s.point){ const [x,y]=proj(...s.point), hw=0.13*R*S, hh=0.11*R*S*1.1; s.box=[x-hw,y-hh,x+hw,y+hh]; }
+    else s.box = s.districts ? bboxOf(s.districts.map(n=>byName[n].geom)) : BD_BOX; });
+  const EC_XY = proj(...EC_PT);
 
   // ---------- canvas & view ----------
   const cv = document.getElementById('c'), ctx = cv.getContext('2d');
@@ -252,7 +259,7 @@
     return [(box[0]+box[2])/2, (box[1]+box[3])/2, w];
   }
   function stopView(s){
-    const pad = s.key==='bd' ? 0.04 : (s.key==='demo' ? 1.2 : (s.division ? 0.12 : 0.18));
+    const pad = s.key==='bd' ? 0.04 : s.point ? 0 : (s.key==='demo' ? 1.2 : (s.division ? 0.12 : 0.18));
     const v = fit(s.box, pad);
     const bdW = fit(BD_BOX,0.04)[2];
     v[2] = Math.min(v[2], bdW);           // never zoom out past the whole country
@@ -278,7 +285,7 @@
   const clamp = (v,a=0,b=1)=>Math.max(a,Math.min(b,v));
 
   // ---------- state ----------
-  let view, idx=0, phase='intro', t0=performance.now(), fly=null, from=null, to=null, holdFor=8000, paused=false, pauseAt=0;
+  let view, idx=0, phase='intro', t0=performance.now(), fly=null, from=null, to=null, holdFor=4500, paused=false, pauseAt=0;
   const start = performance.now();
   const dots = [];
   const ctl = document.getElementById('ctl'), ppBtn=document.getElementById('pp');
@@ -320,7 +327,7 @@
     from = view.slice(); to = stopView(STOPS[idx]);
     fly = REDUCED ? null : interpZoom(from,to);
     phase = fly ? 'fly' : 'hold'; if (!fly) view = to.slice();
-    t0 = performance.now(); holdFor = idx===0 ? 8000 : (STOPS[idx].division ? 4800 : 6500);
+    t0 = performance.now(); holdFor = STOPS[idx].point ? 4500 : STOPS[idx].key==='bd' ? 5000 : (STOPS[idx].division ? 4800 : 6500);
     setCaption(STOPS[idx], idx, false);
     if (manual && paused){ paused=false; ppBtn.textContent='❚❚ Pause'; }
   }
@@ -343,7 +350,9 @@
     }
   }
   // warm the cache for the country view
-  function prefetch(){ if(!IMG) return; const tr={k:safe.w/fit(BD_BOX,0.04)[2]}; let z=Math.round(Math.log2(W0*tr.k*DPR/256));
+  function prefetch(){ if(!IMG) return;
+    { const v=stopView(STOPS[0]), k=safe.w/v[2]; const z=Math.max(3,Math.min(14,Math.round(Math.log2(W0*k*DPR/256)))); const n=2**z, ts=W0/n;
+      const cx=Math.floor((v[0]+W0/2)/ts), cy=Math.floor((v[1]+W0/2)/ts); for(let dy=-3;dy<=3;dy++) for(let dx=-5;dx<=5;dx++) tile(z,cx+dx,cy+dy); } const tr={k:safe.w/fit(BD_BOX,0.04)[2]}; let z=Math.round(Math.log2(W0*tr.k*DPR/256));
     for(let zz=Math.max(3,z-2); zz<=z; zz++){ const n=2**zz, ts=W0/n; const b=BD_BOX;
       for(let ty=Math.floor((b[1]+W0/2)/ts)-1; ty<=Math.floor((b[3]+W0/2)/ts)+1; ty++) for(let tx=Math.floor((b[0]+W0/2)/ts)-1; tx<=Math.floor((b[2]+W0/2)/ts)+1; tx++) tile(zz,tx,ty); } }
   const veilPath = new Path2D(); veilPath.rect(-W0, -W0, 2*W0, 2*W0); veilPath.addPath(landPath);
@@ -451,6 +460,23 @@
       if(!many){ ctx.font='600 12px "Hind Siliguri","Noto Sans Bengali","Nirmala UI",sans-serif'; halo(d.bn||'', pos[0], pos[1]+15, cur.accent, 3); }
       ctx.globalAlpha=1;
     });
+    // Election Commission marker: visible whenever we are zoomed in on Dhaka
+    const mA = clamp((zoom-2.2)/2.5);
+    if (mA>0.02){
+      const [x,y]=toScreen(EC_XY,tr); ctx.globalAlpha=mA;
+      if(!REDUCED) for(let j=0;j<3;j++){ const ph=((now/1800)+j/3)%1; ctx.beginPath(); ctx.arc(x,y,6+ph*34,0,7);
+        ctx.strokeStyle=`rgba(255,90,90,${(1-ph)*0.7})`; ctx.lineWidth=2; ctx.stroke(); }
+      // pin
+      ctx.beginPath(); ctx.moveTo(x,y); ctx.bezierCurveTo(x-11,y-14,x-11,y-28,x,y-30); ctx.bezierCurveTo(x+11,y-28,x+11,y-14,x,y);
+      ctx.fillStyle='#E5484D'; ctx.shadowColor='rgba(0,0,0,.5)'; ctx.shadowBlur=8; ctx.fill(); ctx.shadowBlur=0;
+      ctx.beginPath(); ctx.arc(x,y-21,4.2,0,7); ctx.fillStyle='#FFFFFF'; ctx.fill();
+      // label
+      ctx.textAlign='center'; ctx.textBaseline='middle';
+      ctx.font='700 14px '+FF; halo('Bangladesh Election Commission', x, y-62, '#FFFFFF', 3.5);
+      ctx.font='600 13px "Hind Siliguri","Noto Sans Bengali","Nirmala UI",sans-serif'; halo('বাংলাদেশ নির্বাচন কমিশন', x, y-44, '#FFB4B4', 3.5);
+      ctx.textAlign='left';
+      ctx.globalAlpha=1;
+    }
     drawInset(zoom, cur);
   }
   // locator inset: where in Bangladesh we are
@@ -477,7 +503,7 @@
     if (!paused){
       const t = now - t0;
       if (phase==='intro'){
-        if (t > (REDUCED?200:2600)){ phase='hold'; t0=now; holdFor=8000; }
+        if (t > (REDUCED?200:2000)){ phase='hold'; t0=now; holdFor=4500; }
       } else if (phase==='fly'){
         const k = clamp(t/fly.dur); view = fly(ease(k));
         if (k>=1){ phase='hold'; t0=now; view=to.slice(); }
