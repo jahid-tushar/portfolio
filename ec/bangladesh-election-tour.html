@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bangladesh Election Geography – animated tour</title>
-<meta name="claude:search" content="An animated map tour of Bangladesh that zooms from the whole country into its 64 districts, highlighting regions with distinct election logistics such as haor wetlands, hill tracts, coast and char lands. A caption card explains each stop, with play, pause and step controls and a small locator map. Light warm grey and green styling, with an optional dark theme, made as an intro backdrop for an election management dashboard.">
+<title>Bangladesh election operations – animated tour</title>
+<meta name="claude:search" content="An animated satellite-imagery map tour of Bangladesh that zooms from the whole country into its 64 districts, highlighting regions with distinct election logistics such as haor wetlands, hill tracts, coast and char lands. A caption card explains each stop, with play, pause and step controls and a small locator map. Light warm grey and green styling, with an optional dark theme, made as an intro backdrop for an election management dashboard.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -14,6 +14,12 @@
     --font:"Avenir Next","Avenir","Segoe UI","Helvetica Neue",Arial,"Hind Siliguri","Noto Sans Bengali","Nirmala UI",sans-serif;
     --bn:"Hind Siliguri","Noto Sans Bengali","Nirmala UI","Vrinda",var(--font);
   }
+  body.img{ --ink:#EEF5F1; --muted:#A9C3B9; --bg:#0B1A15; --card:rgba(10,31,24,.80); --line:rgba(255,255,255,.14); }
+  body.img #cap{border:1px solid rgba(79,209,197,.55);border-left:4px solid var(--accent);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  body.img #stats b{color:#FFFFFF}
+  body.img #hero .k{color:#4FD1C5}
+  body.img #attr{color:rgba(255,255,255,.75);text-shadow:0 1px 2px rgba(0,0,0,.6)}
+  body.img .ctl button.pp{color:#DDEBE5}
   body.dark{ --ink:#EAF2EE; --muted:#A9B8B1; --bg:#141C19; --card:rgba(20,30,26,.86); --line:rgba(255,255,255,.12); }
   html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--font);
     -webkit-font-smoothing:antialiased}
@@ -82,13 +88,13 @@
 
 <header id="hero">
   <div class="k">Bangladesh Election Commission</div>
-  <h1>নির্বাচন ভৌগোলিক</h1>
-  <h2>Elections are geographic</h2>
-  <p>Every polling centre sits somewhere real: a city ward, a haor, a hill path, a char island. One shared map helps the Commission plan for each of them.</p>
+  <h1>সমন্বিত নির্বাচন ব্যবস্থাপনা</h1>
+  <h2>Integrated Election Management Platform</h2>
+  <p>Plan, monitor and respond at every polling centre, from ballot dispatch to results night, on one secure ArcGIS platform.</p>
 </header>
 
 <section id="cap" aria-live="polite">
-  <div class="row"><span class="num" id="num">01 / 08</span><span>Election geography</span><span class="tag" id="tag">Overview</span></div>
+  <div class="row"><span class="num" id="num">01 / 08</span><span>Field realities</span><span class="tag" id="tag">Overview</span></div>
   <div class="body" id="body">
     <h3 id="bnT"></h3>
     <h4 id="enT"></h4>
@@ -105,7 +111,7 @@
   <div class="ctl" id="ctl"><button class="pp" id="pp" aria-label="Pause tour">❚❚ Pause</button></div>
 </section>
 
-<div id="attr">Boundaries: geoBoundaries (CC BY 4.0) · BBS / OCHA<br>Figures: Bangladesh Election Commission</div>
+<div id="attr">Imagery: Esri, Maxar, Earthstar Geographics · Boundaries: geoBoundaries (CC BY 4.0)<br>Figures: Bangladesh Election Commission</div>
 
 <script>// https://github.com/topojson/topojson-client v3.1.0 Copyright 2019 Mike Bostock
 !function(e,t){"object"==typeof exports&&"undefined"!=typeof module?t(exports):"function"==typeof define&&define.amd?define(["exports"],t):t((e=e||self).topojson=e.topojson||{})}(this,function(e){"use strict";function t(e){return e}function r(e){if(null==e)return t;var r,n,o=e.scale[0],a=e.scale[1],i=e.translate[0],c=e.translate[1];return function(e,t){t||(r=n=0);var u=2,f=e.length,s=new Array(f);for(s[0]=(r+=e[0])*o+i,s[1]=(n+=e[1])*a+c;u<f;)s[u]=e[u],++u;return s}}function n(e){var t,n=r(e.transform),o=1/0,a=o,i=-o,c=-o;function u(e){(e=n(e))[0]<o&&(o=e[0]),e[0]>i&&(i=e[0]),e[1]<a&&(a=e[1]),e[1]>c&&(c=e[1])}function f(e){switch(e.type){case"GeometryCollection":e.geometries.forEach(f);break;case"Point":u(e.coordinates);break;case"MultiPoint":e.coordinates.forEach(u)}}for(t in e.arcs.forEach(function(e){for(var t,r=-1,u=e.length;++r<u;)(t=n(e[r],r))[0]<o&&(o=t[0]),t[0]>i&&(i=t[0]),t[1]<a&&(a=t[1]),t[1]>c&&(c=t[1])}),e.objects)f(e.objects[t]);return[o,a,i,c]}function o(e,t){var r=t.id,n=t.bbox,o=null==t.properties?{}:t.properties,i=a(e,t);return null==r&&null==n?{type:"Feature",properties:o,geometry:i}:null==n?{type:"Feature",id:r,properties:o,geometry:i}:{type:"Feature",id:r,bbox:n,properties:o,geometry:i}}function a(e,t){var n=r(e.transform),o=e.arcs;function a(e,t){t.length&&t.pop();for(var r=o[e<0?~e:e],a=0,i=r.length;a<i;++a)t.push(n(r[a],a));e<0&&function(e,t){for(var r,n=e.length,o=n-t;o<--n;)r=e[o],e[o++]=e[n],e[n]=r}(t,i)}function i(e){return n(e)}function c(e){for(var t=[],r=0,n=e.length;r<n;++r)a(e[r],t);return t.length<2&&t.push(t[0]),t}function u(e){for(var t=c(e);t.length<4;)t.push(t[0]);return t}function f(e){return e.map(u)}return function e(t){var r,n=t.type;switch(n){case"GeometryCollection":return{type:n,geometries:t.geometries.map(e)};case"Point":r=i(t.coordinates);break;case"MultiPoint":r=t.coordinates.map(i);break;case"LineString":r=c(t.arcs);break;case"MultiLineString":r=t.arcs.map(c);break;case"Polygon":r=f(t.arcs);break;case"MultiPolygon":r=t.arcs.map(f);break;default:return null}return{type:n,coordinates:r}}(t)}function i(e,t){var r={},n={},o={},a=[],i=-1;function c(e,t){for(var n in e){var o=e[n];delete t[o.start],delete o.start,delete o.end,o.forEach(function(e){r[e<0?~e:e]=1}),a.push(o)}}return t.forEach(function(r,n){var o,a=e.arcs[r<0?~r:r];a.length<3&&!a[1][0]&&!a[1][1]&&(o=t[++i],t[i]=r,t[n]=o)}),t.forEach(function(t){var r,a,i=function(t){var r,n=e.arcs[t<0?~t:t],o=n[0];e.transform?(r=[0,0],n.forEach(function(e){r[0]+=e[0],r[1]+=e[1]})):r=n[n.length-1];return t<0?[r,o]:[o,r]}(t),c=i[0],u=i[1];if(r=o[c])if(delete o[r.end],r.push(t),r.end=u,a=n[u]){delete n[a.start];var f=a===r?r:r.concat(a);n[f.start=r.start]=o[f.end=a.end]=f}else n[r.start]=o[r.end]=r;else if(r=n[u])if(delete n[r.start],r.unshift(t),r.start=c,a=o[c]){delete o[a.end];var s=a===r?r:a.concat(r);n[s.start=a.start]=o[s.end=r.end]=s}else n[r.start]=o[r.end]=r;else n[(r=[t]).start=c]=o[r.end=u]=r}),c(o,n),c(n,o),t.forEach(function(e){r[e<0?~e:e]||a.push([e])}),a}function c(e,t,r){var n,o,a;if(arguments.length>1)n=function(e,t,r){var n,o=[],a=[];function i(e){var t=e<0?~e:e;(a[t]||(a[t]=[])).push({i:e,g:n})}function c(e){e.forEach(i)}function u(e){e.forEach(c)}return function e(t){switch(n=t,t.type){case"GeometryCollection":t.geometries.forEach(e);break;case"LineString":c(t.arcs);break;case"MultiLineString":case"Polygon":u(t.arcs);break;case"MultiPolygon":!function(e){e.forEach(u)}(t.arcs)}}(t),a.forEach(null==r?function(e){o.push(e[0].i)}:function(e){r(e[0].g,e[e.length-1].g)&&o.push(e[0].i)}),o}(0,t,r);else for(o=0,n=new Array(a=e.arcs.length);o<a;++o)n[o]=o;return{type:"MultiLineString",arcs:i(e,n)}}function u(e,t){var r={},n=[],o=[];function c(e){e.forEach(function(t){t.forEach(function(t){(r[t=t<0?~t:t]||(r[t]=[])).push(e)})}),n.push(e)}function u(t){return function(e){for(var t,r=-1,n=e.length,o=e[n-1],a=0;++r<n;)t=o,o=e[r],a+=t[0]*o[1]-t[1]*o[0];return Math.abs(a)}(a(e,{type:"Polygon",arcs:[t]}).coordinates[0])}return t.forEach(function e(t){switch(t.type){case"GeometryCollection":t.geometries.forEach(e);break;case"Polygon":c(t.arcs);break;case"MultiPolygon":t.arcs.forEach(c)}}),n.forEach(function(e){if(!e._){var t=[],n=[e];for(e._=1,o.push(t);e=n.pop();)t.push(e),e.forEach(function(e){e.forEach(function(e){r[e<0?~e:e].forEach(function(e){e._||(e._=1,n.push(e))})})})}}),n.forEach(function(e){delete e._}),{type:"MultiPolygon",arcs:o.map(function(t){var n,o=[];if(t.forEach(function(e){e.forEach(function(e){e.forEach(function(e){r[e<0?~e:e].length<2&&o.push(e)})})}),(n=(o=i(e,o)).length)>1)for(var a,c,f=1,s=u(o[0]);f<n;++f)(a=u(o[f]))>s&&(c=o[0],o[0]=o[f],o[f]=c,s=a);return o}).filter(function(e){return e.length>0})}}function f(e,t){for(var r=0,n=e.length;r<n;){var o=r+n>>>1;e[o]<t?r=o+1:n=o}return r}function s(e){if(null==e)return t;var r,n,o=e.scale[0],a=e.scale[1],i=e.translate[0],c=e.translate[1];return function(e,t){t||(r=n=0);var u=2,f=e.length,s=new Array(f),l=Math.round((e[0]-i)/o),h=Math.round((e[1]-c)/a);for(s[0]=l-r,r=l,s[1]=h-n,n=h;u<f;)s[u]=e[u],++u;return s}}e.bbox=n,e.feature=function(e,t){return"string"==typeof t&&(t=e.objects[t]),"GeometryCollection"===t.type?{type:"FeatureCollection",features:t.geometries.map(function(t){return o(e,t)})}:o(e,t)},e.merge=function(e){return a(e,u.apply(this,arguments))},e.mergeArcs=u,e.mesh=function(e){return a(e,c.apply(this,arguments))},e.meshArcs=c,e.neighbors=function(e){var t={},r=e.map(function(){return[]});function n(e,r){e.forEach(function(e){e<0&&(e=~e);var n=t[e];n?n.push(r):t[e]=[r]})}function o(e,t){e.forEach(function(e){n(e,t)})}var a={LineString:n,MultiLineString:o,Polygon:o,MultiPolygon:function(e,t){e.forEach(function(e){o(e,t)})}};for(var i in e.forEach(function e(t,r){"GeometryCollection"===t.type?t.geometries.forEach(function(t){e(t,r)}):t.type in a&&a[t.type](t.arcs,r)}),t)for(var c=t[i],u=c.length,s=0;s<u;++s)for(var l=s+1;l<u;++l){var h,p=c[s],g=c[l];(h=r[p])[i=f(h,g)]!==g&&h.splice(i,0,g),(h=r[g])[i=f(h,p)]!==p&&h.splice(i,0,p)}return r},e.quantize=function(e,t){if(e.transform)throw new Error("already quantized");if(t&&t.scale)u=e.bbox;else{if(!((r=Math.floor(t))>=2))throw new Error("n must be ≥2");var r,o=(u=e.bbox||n(e))[0],a=u[1],i=u[2],c=u[3];t={scale:[i-o?(i-o)/(r-1):1,c-a?(c-a)/(r-1):1],translate:[o,a]}}var u,f,l=s(t),h=e.objects,p={};function g(e){return l(e)}function y(e){var t;switch(e.type){case"GeometryCollection":t={type:"GeometryCollection",geometries:e.geometries.map(y)};break;case"Point":t={type:"Point",coordinates:g(e.coordinates)};break;case"MultiPoint":t={type:"MultiPoint",coordinates:e.coordinates.map(g)};break;default:return e}return null!=e.id&&(t.id=e.id),null!=e.bbox&&(t.bbox=e.bbox),null!=e.properties&&(t.properties=e.properties),t}for(f in h)p[f]=y(h[f]);return{type:"Topology",bbox:u,transform:t,objects:p,arcs:e.arcs.map(function(e){var t,r=0,n=1,o=e.length,a=new Array(o);for(a[0]=l(e[0],0);++r<o;)((t=l(e[r],r))[0]||t[1])&&(a[n++]=t);return 1===n&&(a[n++]=[0,0]),a.length=n,a})}},e.transform=r,e.untransform=s,Object.defineProperty(e,"__esModule",{value:!0})});
@@ -117,12 +123,18 @@
   const Q = new URLSearchParams(location.search);
   const EMBED = Q.get('embed') === '1';
   const DARK = Q.get('theme') === 'dark';
-  const LINK = Q.get('link') || 'https://experience.arcgis.com/experience/39203b85780e44e986f49ebe8fc706a9/';
+  const IMG = Q.get('base') !== 'plain';
+  const LINK = Q.get('link') || 'https://experience.arcgis.com/experience/39203b85780e44e986f49ebe8fc706a9/page/Home';
   if (EMBED) document.body.classList.add('embed');
   if (DARK) document.body.classList.add('dark');
+  if (IMG) document.body.classList.add('img');
   const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const C = DARK ? {
+  const C = IMG ? {
+    land:'rgba(4,16,11,.16)', shadow:'rgba(0,0,0,0)', upz:'rgba(255,255,255,.16)', dist:'rgba(255,255,255,.42)',
+    div:'rgba(255,255,255,.80)', outline:'#4FD1C5', hq:'#BFEBDC', label:'#FFFFFF', halo:'rgba(6,20,15,.85)', divLabel:'rgba(255,255,255,.82)',
+    veil:'rgba(6,18,14,.58)', bg:'#0B1A15', insetBg:'rgba(10,31,24,.85)', insetLand:'#2C4A3F'
+  } : DARK ? {
     land:'#22302A', shadow:'rgba(0,0,0,.35)', upz:'rgba(255,255,255,.07)', dist:'rgba(255,255,255,.18)',
     div:'rgba(255,255,255,.38)', outline:'#3FBF8F', hq:'#4FD1A5', label:'#EAF2EE', halo:'rgba(20,28,25,.9)', divLabel:'rgba(234,242,238,.55)'
   } : {
@@ -133,7 +145,7 @@
   // ---------- tour ----------
   const STOPS = [
     { key:'bd', accent:'#006A4E', tag:'Overview', bn:'বাংলাদেশ: এক নজরে', en:'Bangladesh at a glance',
-      desc:'Eight divisions and 64 districts, every one of them with its own terrain, its own rivers and its own polling challenges.',
+      desc:'One operating picture for every polling centre in the country, across 8 divisions and 64 districts, each with its own terrain and logistics.',
       districts:null, stats:true },
     { key:'city', accent:'#1F6FB0', tag:'Crowd control', bn:'ঘনবসতিপূর্ণ নগর', en:'Dense cities',
       desc:'Very large numbers of voters in a small area. Queues, traffic and security need to be planned centre by centre.',
@@ -157,6 +169,8 @@
       desc:'469 polling centres, 14.09 lakh voters and 3 constituencies, mapped in the five modules of this platform.',
       districts:['Munshiganj'], go:true }
   ];
+  if (IMG){ const B={'#006A4E':'#4FD1C5','#1F6FB0':'#5AB4F5','#D6780A':'#F5A742','#C82828':'#FF6B6B','#1A8046':'#5BE08F','#6E50A0':'#B9A2FF'};
+    STOPS.forEach(s=>{ s.accent=B[s.accent]||s.accent; }); }
   const FLY_MIN = 1400, FLY_MAX = 2600, HOLD = 5200, HOLD_FIRST = 6500;
 
   // ---------- geometry ----------
@@ -293,6 +307,29 @@
     if (manual && paused){ paused=false; ppBtn.textContent='❚❚ Pause'; }
   }
 
+  // ---------- imagery (Esri World Imagery tiles) ----------
+  const TILE='https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/';
+  const W0 = 2*Math.PI*S, tiles = new Map();
+  function tile(z,x,y){ const k=z+'/'+y+'/'+x; let t=tiles.get(k);
+    if(!t){ t={img:new Image(),ok:false}; t.img.decoding='async'; t.img.onload=()=>{t.ok=true;}; t.img.src=TILE+k; tiles.set(k,t);} return t; }
+  function drawImagery(tr){
+    let z = Math.round(Math.log2(W0*tr.k*DPR/256)); z=Math.max(3,Math.min(14,z));
+    const n=2**z, ts=W0/n;
+    const x0=Math.floor(((-tr.ox)/tr.k + W0/2)/ts), x1=Math.floor(((W-tr.ox)/tr.k + W0/2)/ts);
+    const y0=Math.floor(((-tr.oy)/tr.k + W0/2)/ts), y1=Math.floor(((H-tr.oy)/tr.k + W0/2)/ts);
+    for(let ty=Math.max(0,y0); ty<=Math.min(n-1,y1); ty++) for(let tx=Math.max(0,x0); tx<=Math.min(n-1,x1); tx++){
+      const dx=tx*ts-W0/2, dy=ty*ts-W0/2, t=tile(z,tx,ty);
+      if (t.ok){ ctx.drawImage(t.img, dx, dy, ts+ts*0.004, ts+ts*0.004); continue; }
+      for(let d=1; d<=6 && z-d>=0; d++){ const p=tiles.get((z-d)+'/'+(ty>>d)+'/'+(tx>>d));
+        if(p&&p.ok){ const sub=256/(1<<d); ctx.drawImage(p.img,(tx-((tx>>d)<<d))*sub,(ty-((ty>>d)<<d))*sub,sub,sub,dx,dy,ts+ts*0.004,ts+ts*0.004); break; } }
+    }
+  }
+  // warm the cache for the country view
+  function prefetch(){ if(!IMG) return; const tr={k:safe.w/fit(BD_BOX,0.04)[2]}; let z=Math.round(Math.log2(W0*tr.k*DPR/256));
+    for(let zz=Math.max(3,z-2); zz<=z; zz++){ const n=2**zz, ts=W0/n; const b=BD_BOX;
+      for(let ty=Math.floor((b[1]+W0/2)/ts)-1; ty<=Math.floor((b[3]+W0/2)/ts)+1; ty++) for(let tx=Math.floor((b[0]+W0/2)/ts)-1; tx<=Math.floor((b[2]+W0/2)/ts)+1; tx++) tile(zz,tx,ty); } }
+  const veilPath = new Path2D(); veilPath.rect(-W0, -W0, 2*W0, 2*W0); veilPath.addPath(landPath);
+
   // ---------- drawing ----------
   function worldTransform(v){
     const k = safe.w / v[2];
@@ -310,9 +347,14 @@
           iLines = REDUCED?1:clamp((el-1300)/900), iDots = REDUCED?1:clamp((el-1700)/1500);
     ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,cv.width,cv.height);
 
+    if (IMG){ ctx.fillStyle=C.bg; ctx.fillRect(0,0,cv.width,cv.height); }
     const tr = worldTransform(view);
     const px = v => v/tr.k;  // screen px -> world units
     const bdW = fit(BD_BOX,0.04)[2], zoom = bdW/view[2];
+    if (IMG){
+      drawImagery(tr);
+      ctx.fillStyle = C.veil; ctx.globalAlpha = 0.35 + 0.65*iLand; ctx.fill(veilPath,'evenodd'); ctx.globalAlpha=1;
+    }
 
     // land shadow + land
     ctx.save(); ctx.globalAlpha = iLand;
@@ -324,7 +366,7 @@
     districts.forEach(d=>{
       const target = (phase!=='intro' && cur.districts && cur.districts.includes(d.name)) ? 1 : 0;
       d.a += (target-d.a)*0.06;
-      if (d.a>0.01){ ctx.fillStyle = hexA(cur.accent, 0.26*d.a); ctx.fill(d.path); }
+      if (d.a>0.01){ ctx.fillStyle = hexA(cur.accent, (IMG?0.30:0.26)*d.a); ctx.fill(d.path); }
     });
 
     // upazila mesh – appears as we zoom in
@@ -341,8 +383,9 @@
 
     // national outline (draw-on)
     ctx.strokeStyle=C.outline; ctx.lineWidth=px(2); ctx.lineJoin='round';
+    if (IMG){ ctx.shadowColor='rgba(79,209,197,.8)'; ctx.shadowBlur=8*DPR; }
     if (iOutline<1){ ctx.setLineDash([outlineLen*iOutline, outlineLen]); }
-    ctx.stroke(outlinePath); ctx.setLineDash([]);
+    ctx.stroke(outlinePath); ctx.setLineDash([]); ctx.shadowBlur=0;
 
     // ---- screen-space layer ----
     ctx.setTransform(DPR,0,0,DPR,0,0);
@@ -387,9 +430,9 @@
     ctx.save(); ctx.globalAlpha=a;
     ctx.setTransform(DPR,0,0,DPR,0,0);
     ctx.beginPath(); ctx.roundRect ? ctx.roundRect(ix-10,iy-10,iw+20,ih+20,10) : ctx.rect(ix-10,iy-10,iw+20,ih+20);
-    ctx.fillStyle = DARK?'rgba(20,30,26,.85)':'rgba(255,255,255,.9)'; ctx.shadowColor='rgba(28,42,36,.12)'; ctx.shadowBlur=14; ctx.fill(); ctx.shadowBlur=0;
+    ctx.fillStyle = IMG?C.insetBg:(DARK?'rgba(20,30,26,.85)':'rgba(255,255,255,.9)'); ctx.shadowColor='rgba(28,42,36,.12)'; ctx.shadowBlur=14; ctx.fill(); ctx.shadowBlur=0;
     ctx.setTransform(DPR*s,0,0,DPR*s,DPR*(ix-ib[0]*s),DPR*(iy-ib[1]*s));
-    ctx.fillStyle = DARK?'#2C3B34':'#ECE9E3'; ctx.fill(landPath);
+    ctx.fillStyle = IMG?C.insetLand:(DARK?'#2C3B34':'#ECE9E3'); ctx.fill(landPath);
     districts.forEach(d=>{ if(d.a>0.05){ ctx.fillStyle=hexA(cur.accent,0.85*d.a); ctx.fill(d.path); } });
     ctx.strokeStyle=C.outline; ctx.lineWidth=0.8/s; ctx.stroke(outlinePath);
     const vw=view[2], vh=vw*safe.h/safe.w; ctx.strokeStyle=cur.accent; ctx.lineWidth=1.6/s;
@@ -420,6 +463,7 @@
   }
 
   layout();
+  prefetch();
   to = stopView(STOPS[0]);
   view = REDUCED ? to.slice() : [to[0], to[1], to[2]*1.25];
   if (!REDUCED){ const f=interpZoom(view.slice(), to); const s=performance.now();
