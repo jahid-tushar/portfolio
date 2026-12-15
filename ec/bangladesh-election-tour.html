@@ -234,7 +234,7 @@
   outlineGeom.coordinates.forEach(l=>{ for(let i=1;i<l.length;i++){ const a=proj(...l[i-1]), b=proj(...l[i]); outlineLen+=Math.hypot(b[0]-a[0],b[1]-a[1]); } });
   const BD_BOX = bboxOf(distFC.map(f=>f.geometry));
   STOPS.forEach(s => {
-    if (s.point){ const [x,y]=proj(...s.point), hw=0.13*R*S, hh=0.11*R*S*1.1; s.box=[x-hw,y-hh,x+hw,y+hh]; }
+    if (s.point){ const [x,y]=proj(...s.point), hw=0.06*R*S, hh=0.055*R*S; s.box=[x-hw,y-hh,x+hw,y+hh]; }
     else s.box = s.districts ? bboxOf(s.districts.map(n=>byName[n].geom)) : BD_BOX; });
   const EC_XY = proj(...EC_PT);
 
