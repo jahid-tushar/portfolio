@@ -29,6 +29,11 @@
   #hero h2{font-size:clamp(16px,1.6vw,22px);font-weight:500;margin:0 0 .6em;color:var(--muted)}
   #hero p{font-size:14px;line-height:1.55;margin:0;color:var(--ink);opacity:.85;max-width:420px}
   body.embed #hero{display:none}
+  @media (min-width:761px){
+    body.embed #cap{left:auto;right:3%;top:7%;width:23%;min-width:230px;max-width:380px;padding:14px 16px 10px}
+    body.embed #stats{grid-template-columns:repeat(2,1fr);gap:8px 10px}
+    body.embed #attr{top:auto;bottom:21%;right:3%}
+  }
 
   /* Caption card */
   #cap{position:absolute;left:5%;top:55%;width:32%;max-width:480px;min-width:260px;background:var(--card);
@@ -206,7 +211,9 @@
     const narrow = W < 760;
     // Safe area: the part of the screen not covered by the intro card (left) and module cards (bottom)
     safe = narrow ? {x:W*.04,y:H*(EMBED?.06:.20),w:W*.92,h:H*(EMBED?.58:.46)}
-                  : {x:W*.39,y:H*.04,w:W*.58,h:H*(EMBED?.74:.86)};
+                  : (EMBED ? (()=>{ const cl=document.getElementById('cap').getBoundingClientRect().left||W*.74;
+                               const x=W*.385; return {x, y:H*.05, w:Math.max(160, cl-20-x), h:H*.71}; })()
+                           : {x:W*.39,y:H*.04,w:W*.58,h:H*.86});
   }
   // view = [cx, cy, w]  (world centre + visible world width across the safe area)
   function fit(box, pad=0.12){
@@ -376,7 +383,7 @@
   // locator inset: where in Bangladesh we are
   function drawInset(zoom, cur){
     const a = clamp((zoom-1.25)/0.5); if (a<0.01 || W<760) return;
-    const ib=BD_BOX, iw=W<760?70:96, s=iw/(ib[2]-ib[0]), ih=(ib[3]-ib[1])*s, ix=W-iw-24, iy=60;
+    const ib=BD_BOX, iw=W<760?70:(EMBED?80:96), s=iw/(ib[2]-ib[0]), ih=(ib[3]-ib[1])*s, ix=EMBED?safe.x+safe.w-iw-6:W-iw-24, iy=EMBED?safe.y+safe.h-ih-6:60;
     ctx.save(); ctx.globalAlpha=a;
     ctx.setTransform(DPR,0,0,DPR,0,0);
     ctx.beginPath(); ctx.roundRect ? ctx.roundRect(ix-10,iy-10,iw+20,ih+20,10) : ctx.rect(ix-10,iy-10,iw+20,ih+20);
